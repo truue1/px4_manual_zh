@@ -1,0 +1,15 @@
+{
+  "name": "px4-v117-zh-volume-1",
+  "private": true,
+  "scripts": {
+    "build": "node build_volume.js && node render_pdf.js"
+  },
+  "dependencies": {
+    "markdown-it": "15.0.3",
+    "markdown-it-anchor": "10.1.0",
+    "markdown-it-attrs": "5.0.1",
+    "markdown-it-container": "4.0.0",
+    "pdfjs-dist": "4.10.38",
+    "playwright-core": "1.51.1"
+  }
+}
