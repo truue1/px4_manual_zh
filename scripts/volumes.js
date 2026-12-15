@@ -1,3 +1,5 @@
+const path = require('node:path');
+
 const volumes = {
   1: {
     name: '第一卷', subtitle: '入门、装配与基础配置',
@@ -173,7 +175,10 @@ const number = Number(process.env.PX4_VOLUME || 1);
 if (!volumes[number]) throw new Error(`Unknown volume: ${number}`);
 const { name, subtitle, chapters, sections } = volumes[number];
 const filename = subtitle.replace(/[、 ]/g, '');
+const root = path.resolve(__dirname, '..');
 module.exports = {
   name, number, subtitle, chapters, sections: new Map(sections),
-  htmlFile: `${name}-${filename}.html`, pdfFile: `PX4_v1.17用户指南_${name}_${filename}.pdf`,
+  sourceDir: path.join(root, 'docs', 'zh'),
+  htmlFile: path.join(root, 'books', 'html', `${name}-${filename}.html`),
+  pdfFile: path.join(root, 'books', 'pdf', `PX4_v1.17用户指南_${name}_${filename}.pdf`),
 };

@@ -7,8 +7,8 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 
 const { htmlFile, pdfFile } = require('./volumes');
-const input = path.resolve(process.argv[2] || path.join(__dirname, htmlFile));
-const output = path.resolve(process.argv[3] || path.join(__dirname, pdfFile));
+const input = path.resolve(process.argv[2] || htmlFile);
+const output = path.resolve(process.argv[3] || pdfFile);
 const executablePath = process.env.PX4_CHROMIUM || [chromium.executablePath(), '/usr/bin/chromium', '/tmp/rotation-chromium/chrome-linux/chrome'].find(filename => fs.existsSync(filename));
 
 if (!fs.existsSync(input)) throw new Error(`HTML input does not exist: ${input}`);
@@ -113,6 +113,7 @@ async function main() {
     }, numbers);
     const pdf = await page.pdf(options);
     assert.deepEqual(await inspect(pdf, contents, true), numbers, 'Pagination changed during TOC update');
+    fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, pdf);
   } finally {
     await browser.close();

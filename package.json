@@ -2,7 +2,7 @@
   "name": "px4-v117-zh-volume-1",
   "private": true,
   "scripts": {
-    "build": "node build_volume.js && node render_pdf.js"
+    "build": "node scripts/build_volume.js && node scripts/render_pdf.js"
   },
   "dependencies": {
     "markdown-it": "15.0.3",

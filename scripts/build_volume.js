@@ -7,14 +7,13 @@ const anchor = require('markdown-it-anchor');
 const attrs = require('markdown-it-attrs');
 const container = require('markdown-it-container');
 
-const root = __dirname;
 const sourceDocs = process.env.PX4_DOCS_DIR || path.join(fs.readFileSync('/tmp/px4-docs-path', 'utf8').trim(), 'docs');
-const { number, name, subtitle, htmlFile, chapters, sections } = require('./volumes');
-const out = process.argv[2] || path.join(root, htmlFile);
+const { number, name, subtitle, sourceDir, htmlFile, chapters, sections } = require('./volumes');
+const out = process.argv[2] || htmlFile;
 const officialBase = 'https://docs.px4.io/v1.17/en/';
 
 function fileKey(route) { return 'doc-' + route.replace(/\.md$/i, '').replace(/[^a-z0-9_-]+/gi, '-'); }
-function sourceFile(route) { return path.join(root, route); }
+function sourceFile(route) { return path.join(sourceDir, route); }
 const chapterNumber = index => String(index + 1).padStart(2, '0');
 function englishPage(route) {
   const page = route === 'assembly/_assembly.md' ? 'assembly/index.md' : route;
@@ -383,5 +382,6 @@ audio { display: block; width: 215px; height: 35px; margin-top: 4pt; }
 <nav class="toc" id="book-toc"><h1>本卷目录</h1><p class="small">点击章名可跳转。卷外主题链接到 v1.17 英文指南，视频、仿真器及外部资料需联网打开。</p>${toc}</nav>
 ${body}
 </body></html>`;
+fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, html, 'utf8');
 console.log(`Wrote ${out}; ${chapters.length} chapters, ${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MiB HTML.`);
